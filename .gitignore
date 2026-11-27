@@ -1,0 +1,4 @@
+dist/
+extracted/
+session-*.jsonl
+*.log

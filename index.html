@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-HK" data-type="software"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F4F1EA">
+<title>神經脈衝的產生與傳導｜HKDSE 生物實驗</title>
+<style>
+:root{--paper:#F4F1EA;--surface:#FBF8F1;--glass:rgba(251,248,241,.90);--ink:#252420;--secondary:#5C564C;--rule:rgba(37,36,32,0.10);--ochre:#A86B47;--on-ochre:#080705;--warning:#A8442F}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:light}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,"PingFang HK","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:24px clamp(12px,3.5vw,48px) 64px}header{padding:20px 0 24px;border-top:2px solid var(--ink)}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.6vw,60px);letter-spacing:-.045em;font-weight:600;line-height:1.15}h2{font-size:22px}h3{font-size:18px}header p,.note,small{color:var(--secondary)}header p{margin-top:12px}.note,small{font-size:14px}.grid{display:grid;grid-template-columns:minmax(236px,.85fr) minmax(0,2fr);gap:16px;align-items:start}.stack{display:grid;gap:16px;min-width:0}.glass{--px:50%;--py:-150px;position:relative;isolation:isolate;overflow:hidden;border-radius:20px;padding:20px;background:var(--glass);border:1px solid var(--rule);box-shadow:inset 0 -1px 2px rgba(37,36,32,.08),0 8px 22px -16px rgba(37,36,32,.34);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.glass:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(170px 110px at var(--px) var(--py),#fffdf866,transparent)}.reflection{position:absolute;z-index:-2;inset:-3%;width:106%;height:106%;opacity:.17;filter:blur(5px);pointer-events:none;mask-image:linear-gradient(#0009,transparent 35%,transparent 65%,#000a)}.sceneCard{padding:0;background:var(--surface)}.pad{padding:16px 20px}.row,.actions,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.row{justify-content:space-between}.actions{margin-top:12px}button,select,input{font:inherit;color:inherit}button,select,input[type=number]{border:1px solid var(--rule);border-radius:9px;background:var(--surface);padding:8px 12px;min-height:44px}button{position:relative;overflow:hidden;cursor:pointer;transition:transform .23s cubic-bezier(.18,.85,.25,1.12),background-color .2s;transform:translate(var(--mx,0px),var(--my,0px))}button:after{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fffaf124,transparent 65%);transform:translateX(-110%)}button:hover:after{transform:translateX(110%);transition:transform .36s}button:active{transform:scale(.96)}button.primary,button[aria-pressed=true]{color:var(--on-ochre);background:var(--ochre);border-color:var(--ochre)}button:disabled{opacity:.55;cursor:default}a{color:var(--ink)}a:focus-visible,:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.skip{position:fixed;top:4px;left:4px;z-index:5;background:var(--surface);padding:8px;transform:translateY(-150%)}.skip:focus{transform:none}
+.control{padding:12px 0;border-bottom:1px solid var(--rule)}.control label{font-weight:600}.control output{color:var(--ink);font-weight:600}input[type=range]{width:100%;height:44px;accent-color:var(--ochre);margin:0;cursor:pointer}.ends{display:flex;justify-content:space-between;color:var(--secondary);font-size:13px}.control.snap output{animation:snap .24s ease-out}.control.snap input::-webkit-slider-thumb{animation:settle .24s ease-out}.control.snap input::-moz-range-thumb{animation:settle .24s ease-out}@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}@keyframes snap{from{transform:translateY(-2px)}}
+#axon,#plot{display:block;width:100%}#axon{height:clamp(208px,24vw,312px);touch-action:pan-y}#plot{height:220px;touch-action:pan-y}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.na,.ka{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:#677680}.ka{background:#886B59}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}.stats b{display:block;font-size:clamp(18px,2vw,26px);font-weight:550}.stats small{display:block}#msg,#feedback{color:var(--secondary)}.tabs{gap:3px;padding:3px;background:#EBE7DF;border-radius:12px}.tabs button{border:0;background:transparent;font-size:14px}.tabs button[aria-pressed=true]{background:var(--ochre);color:var(--on-ochre);box-shadow:0 1px 3px rgba(37,36,32,.12)}section+section,details{margin-top:16px}.plotText{min-height:24px}.quiz{display:grid;gap:12px;margin-top:12px}.quiz label{display:inline-grid;gap:4px;margin:4px 8px 4px 0;font-size:14px}select{max-width:100%}input[type=number]{width:9em}.result{margin-top:8px;font-weight:550}summary{cursor:pointer;min-height:44px}.tableWrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--rule)}footer{margin-top:24px}.intro{animation:enter .36s ease-out both}@keyframes enter{from{opacity:.8;transform:translateY(5px)}}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.panel h2,.panel .actions,.panel .note,.panel #msg{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}.pad,.glass{padding:16px}.sceneCard{padding:0}.panel .control:last-of-type{grid-column:1/-1}}
+@media(max-width:400px){main{padding-inline:10px}.panel{display:block}.row{gap:4px}.tabs button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button{transform:none!important}.glass:after{display:none}}
+#va{color:color-mix(in srgb,var(--ochre) 72%,var(--ink))}
+@media(min-width:1200px){#va{color:var(--ochre)}}
+#msg[data-warning],.result[data-warning],#locked[data-warning]{color:var(--warning)}
+input[type=number]:user-invalid,select:user-invalid{border-color:var(--warning)}
+</style></head><body><a class="skip" href="#controls">跳至實驗控制</a>
+<main><header class="intro"><h1>神經脈衝的產生與傳導</h1><p>HKDSE 生物科 · 哺乳動物運動神經元　從近端 A 給一次刺激，觀察遠端 B 何時出現電位變化。</p><div class="actions"><button id="save">儲存離線網頁</button><a href="#investigate">前往探究題</a></div><p id="saveNote" class="note" role="status"></p><a id="copyFile" hidden download="index.html">另存完整 HTML</a></header>
+<div class="grid"><section id="controls" class="glass panel" aria-label="實驗條件"><h2>實驗條件</h2>
+<div class="control"><div class="row"><label for="str">刺激強度</label><output id="so" for="str"></output></div><input id="str" type="range" min="0" max="200" step="5" value="100"><div class="ends"><span>0</span><span>100% 達閾值</span><span>200%</span></div></div>
+<div class="control"><div class="row"><label for="mye">髓鞘</label><output id="mo" for="mye"></output></div><input id="mye" type="range" min="0" max="1" value="1"><div class="ends"><span>無髓鞘</span><span>有髓鞘</span></div></div>
+<div class="control"><div class="row"><label for="temp">溫度</label><output id="to" for="temp"></output></div><input id="temp" type="range" min="10" max="40" value="37"><div class="ends"><span>10°C</span><span>適宜示例 37°C</span><span>40°C</span></div></div>
+<div class="actions"><button id="start" class="primary">開始持續刺激</button><button id="pulse">單次刺激</button><button id="pause">暫停</button><button id="step">步進 0.2 ms</button><button id="reset">重置實驗</button></div>
+<p class="note">從靜息按「單次刺激」後立即再按，可測試不應期。暫停後可逐步觀察。切換髓鞘會開始新試次。</p><p id="msg" role="status"></p></section>
+<div class="stack"><section class="glass sceneCard intro"><div class="pad row"><h2>軸突觀察窗</h2><button id="near" aria-pressed="false">近看 A 處通道</button></div>
+<canvas id="axon" tabindex="0" aria-label="三維軸突，可水平拖曳或用左右方向鍵環繞。">三維軸突。下方文字同步描述記錄點與通道活動。</canvas>
+<div class="pad"><div class="legend"><span><i class="na"></i>鈉通道／Na⁺</span><span><i class="ka"></i>鉀通道／K⁺</span><span>近端 A → 遠端 B</span></div>
+<div class="stats"><div><small>A 膜電位 · mV</small><b id="va"></b></div><div><small>B 膜電位 · mV</small><b id="vb"></b></div><div><small>條件速度 · 倍</small><b id="speed"></b></div><div><small>最近頻率 · 次／20 ms</small><b id="freq"></b></div></div></div></section>
+<section class="glass"><div class="row"><h2>示波器</h2><div class="tabs" aria-label="圖表種類"><button data-tab="0" aria-pressed="true">膜電位</button><button data-tab="1" aria-pressed="false">速度</button><button data-tab="2" aria-pressed="false">頻率</button></div></div>
+<canvas id="plot" tabindex="0" aria-label="數據圖表，以指標或方向鍵檢視讀數"></canvas><p id="read" class="note plotText"></p><p id="time"></p></section></div></div>
+<section class="glass"><h2>此刻發生甚麼？</h2><p id="mechanism"></p><p id="condition" class="note"></p></section>
+<section class="glass"><div class="row"><h2>實驗紀錄</h2><button id="capture">量度並記錄本組</button></div><p class="note">用目前條件從靜息快速運行一個完整試次。達閾值時使用持續刺激，閾下只給一次刺激。讀數來自同一模型的取樣；表格保留最近 24 組。</p><div class="tableWrap"><table><thead><tr><th>組別</th><th>刺激</th><th>髓鞘</th><th>溫度</th><th>A 升幅</th><th>B 最高電位</th><th>傳導速度</th><th>發放頻率</th></tr></thead><tbody id="log"></tbody></table></div></section>
+<section id="investigate"><h2>三個探究</h2><div id="questions" class="quiz"></div></section>
+<details class="glass"><summary>模型假設、單位與參考資料</summary><p>靜息約 −70 mV、閾值約 −55 mV、峰值約 +30 mV 均為教學示例，不同細胞的數值會有差異。電位等於膜內相對膜外的電位。鈉鉀泵長期維持濃度梯度，靜息電位也與膜對鉀離子的通透性有關。</p><p>曲線由分段函數產生。只追蹤近端到遠端的一段軸突；比較同直徑的理想有髓與無髓纖維。速度以 37°C 有髓纖維為 1 倍；頻率以每 20 模型毫秒的發放次數表示。動畫放慢播放。溫度縮放通道與傳導的時間尺度；10–40°C 都保留完整結構，沒有熱損傷、時間總和或精細離子濃度模型。粒子大小、數量及結間距均未按比例。正負指示代表膜兩側的局部電位差。</p><p>生理機制參考 <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential">OpenStax 動作電位教材</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/2738592/">Todnem 等人的傳導速度研究</a>。同步呈現方式參考 <a href="https://github.com/phetsims/neuron/blob/main/doc/model.md">PhET 神經元模型說明</a>。上述連結只供延伸閱讀。</p></details></main>
+<script>
+const original='<!doctype html>\n'+document.documentElement.outerHTML;
+function offlineBlob(){return new Blob([original],{type:'text/html;charset=utf-8'})}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const factor=t=>Math.pow(1.65,(t-37)/10);
+const transit=m=>m?4:16;
+const spacing=s=>16/(1+1.6*clamp(s-1,0,1));
+const fresh=()=>({t:0,k:0,last:-Infinity,beat:-Infinity,events:[],trace:[[0,-70,-70]],fires:[],peak:-70,far:-70,firstA:null,firstB:null});
+function fire(r,s){
+  const age=r.k-r.last;
+  if(age<2.25)return '絕對不應期：鈉通道尚未恢復，再強的刺激也不能引發第二次放電。';
+  if(age<4 && s<1+(4-age)/1.75*.6)return '相對不應期：鉀電導仍較高，這次刺激不足以再發放。';
+  const ap=s>=1;
+  r.events.push({k:r.k,s,ap}); if(r.events.length>32)r.events.shift();
+  if(ap){r.last=r.k;r.fires.push(r.t);if(r.fires.length>2)r.fires.shift()}
+  return ap?'已達閾值，近端發放一次動作電位。':'閾下刺激，近端產生衰減的局部電位。';
+}
+function sample(r,x,m){
+  for(let i=r.events.length-1;i>=0;i--){
+    const e=r.events[i],age=r.k-e.k;
+    if(age<0)continue;
+    if(!e.ap){
+      if(x>.12||age>4)continue;
+      const bump=age<.65?ease(age/.65):1-ease((age-.65)/3.35);
+      return {v:-70+15*e.s*bump*Math.exp(-35*x),p:'局部電位',u:age};
+    }
+    const u=age-x*transit(m);
+    if(u<0)continue;
+    if(u>=4)break;
+    if(u<.22)return {v:-70+15*ease(u/.22),p:'接近閾值',u};
+    if(u<.90)return {v:-55+85*ease((u-.22)/.68),p:'去極化',u};
+    if(u<2.25)return {v:30-109*ease((u-.90)/1.35),p:'復極化',u};
+    return {v:-79+9*ease((u-2.25)/1.75),p:'超極化',u};
+  }
+  return {v:-70,p:'靜息',u:-1};
+}
+function tick(r,dt,c,train){
+  r.t+=dt;r.k+=dt*factor(c.t);
+  if(train&&r.k-r.beat>=spacing(c.s)){r.beat=r.k;fire(r,c.s)}
+  const a=sample(r,0,c.m).v,b=sample(r,1,c.m).v,prev=r.trace[r.trace.length-1];
+  if(r.firstA===null&&prev[1]<0&&a>=0)r.firstA=prev[0]+dt*(-prev[1])/(a-prev[1]);
+  if(r.firstB===null&&prev[2]<0&&b>=0)r.firstB=prev[0]+dt*(-prev[2])/(b-prev[2]);
+  r.peak=Math.max(r.peak,a);r.far=Math.max(r.far,b);
+  r.trace.push([r.t,a,b]);if(r.trace.length>4000)r.trace.splice(0,400);
+}
+const rate=r=>r.fires.length<2?null:20/(r.fires[1]-r.fires[0]);
+function measure(c){
+  const r=fresh();r.beat=0;fire(r,c.s);
+  const end=(transit(c.m)+4+(c.s>=1?2*spacing(c.s):0))/factor(c.t);
+  while(r.t<end)tick(r,.04,c,c.s>=1);
+  return {r,s:c.s,m:c.m,t:c.t,amp:r.peak+70,b:r.far,v:r.firstB===null?0:4/(r.firstB-r.firstA),f:rate(r)||0};
+}
+const TAU=Math.PI*2,skin=[177,136,113],wrap=[207,193,165],cut=[224,212,189];
+let faces=[],shape=-1,yaw=.34,roll=.08,zoom=1,targetZoom=1,light=0,aim=0;
+function point(x,r,a){const bow=.13*Math.sin((x+.08)*TAU);return [(x-.5)*9.2,bow+r*Math.cos(a),.08*Math.sin(x*4)+r*Math.sin(a)]}
+function shell(start,end,profile,paint,kind,open=false){
+  const N=44;
+  for(let i=1;i<profile.length;i++)for(let j=0;j<N;j++){
+    if(open&&j>=7&&j<16)continue;
+    const [l,rl]=profile[i-1],[h,rh]=profile[i],a=j*TAU/N,b=(j+1)*TAU/N;
+    const x=start+(end-start)*l,y=start+(end-start)*h,mid=(a+b)/2;
+    const slope=(rh-rl)/Math.max(.0001,(y-x)*9.2);
+    const n=Math.hypot(slope,1);
+    faces.push({p:[point(x,rl,a),point(y,rh,a),point(y,rh,b),point(x,rl,b)],
+      nx:-slope/n,ny:Math.cos(mid)/n,nz:Math.sin(mid)/n,x:(x+y)/2,
+      tint:paint,grain:1+.026*Math.sin(i*8.17+j*7.31),kind});
+  }
+}
+function geometry(m){
+  faces=[];shape=m;
+  const membrane=Array.from({length:81},(_,i)=>[i/80,.32+.007*Math.sin(i*2.3)]);
+  shell(-.055,1.055,membrane,skin,1);
+  shell(1.055,1.0551,[[0,.32],[1,.001]],skin,0);
+  if(m)for(let i=0;i<4;i++){
+    const a=i/4+.037,b=(i+1)/4-.037,opened=i===3;
+    for(let k=0;k<5;k++){
+      const inset=k*.0025,r=.37+k*.058;
+      const profile=k===4?[[0,r-.055],[.04,r-.015],[.14,r+.017],[.35,r+.028],[.57,r+.014],[.8,r+.021],[.94,r],[1,r-.054]]:[[0,r-.037],[.025,r],[.975,r],[1,r-.037]];
+      shell(a+inset,b-inset,profile,
+        k===4?wrap:(k%2?cut:[171,158,139]),0,opened);
+    }
+  }
+}
+function fit(canvas){
+  const box=canvas.getBoundingClientRect(),w=Math.max(1,box.width),h=Math.max(1,box.height);
+  const d=Math.min(devicePixelRatio||1,1.8),W=Math.round(w*d),H=Math.round(h*d);
+  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+  const g=canvas.getContext('2d');g.setTransform(d,0,0,d,0,0);return [g,w,h];
+}
+function scene(r,c){
+  if(shape!==c.m)geometry(c.m);
+  const [g,w,h]=fit($('axon')),sc=Math.min(w/10.8,h/3.2)*zoom;
+  const angle=yaw+aim*.025,cy=Math.cos(angle),sy=Math.sin(angle),cr=Math.cos(roll),sr=Math.sin(roll);
+  const centre=-4.6*clamp((zoom-1)/1.55,0,1);
+  function project(p){
+    const X=p[0]-centre,Y=p[1]*cr-p[2]*sr,Z=p[1]*sr+p[2]*cr;
+    const U=X*cy-Z*sy;
+    return [w*.5+sc*(U*.993+Y*.119),h*.52-sc*(Y*.993-U*.119),X*sy+Z*cy];
+  }
+  const bg=g.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#423F3A');bg.addColorStop(.65,'#2C2A27');bg.addColorStop(1,'#383530');g.fillStyle=bg;g.fillRect(0,0,w,h);
+  const items=[],states=new Map();
+  function at(x){if(!states.has(x))states.set(x,sample(r,clamp(x,0,1),c.m));return states.get(x)}
+  for(const f of faces){
+    const nz=f.ny*sr+f.nz*cr,ny=f.ny*cr-f.nz*sr;
+    if(f.nx*sy+nz*cy<-.03)continue;
+    const pts=f.p.map(project),d=pts.reduce((s,p)=>s+p[2],0)/4;
+    const diffuse=.36+.60*Math.max(0,ny*.69+nz*.60+f.nx*(.27+light*.18));
+    let heat=0;
+    if(f.kind&&f.x>=0&&f.x<=1){
+      const node=Math.round(f.x*4)/4,chosen=c.m?node:f.x;
+      if(!c.m||Math.abs(f.x-node)<.036)heat=clamp((at(chosen).v+70)/100,0,1);
+    }
+    const shine=15*Math.pow(Math.max(0,ny*.47+nz*.85+f.nx*.18),12);
+    const rgb=f.tint.map((v,i)=>Math.round(clamp(v*diffuse*f.grain+shine+heat*[49,44,38][i],0,255)));
+    items.push({d,pts,color:'rgb('+rgb.join(',')+')'});
+  }
+  function bead(p,size,color,hole=0){
+    const q=project(p);items.push({d:q[2]+size*.3,q,size:Math.max(.65,size*sc),color,hole});
+  }
+  for(let j=0;j<360;j++){
+    const x=(j*.618033989%1)*1.1-.05,a=(j*2.39996)%TAU;
+    if(!c.m||Math.abs(x-Math.round(x*4)/4)<.052||x>.77)bead(point(x,.324,a),.009,j%3?'#AB8671':'#C8AB93',1);
+  }
+  const count=c.m?5:21;
+  for(let i=0;i<count;i++){
+    const x=i/(count-1),s=at(x);
+    for(let ch=0;ch<2;ch++){
+      const a=ch?1.48:.73,xx=x+(ch?.011:-.011),col=ch?'#BB9579':'#97A9B4';
+      const active=ch?(s.p==='復極化'||s.p==='超極化'):s.p==='去極化';
+      for(let l=0;l<4;l++){
+        const v=point(xx+.0045*Math.cos(l*TAU/4),.342,a+.11*Math.sin(l*TAU/4));
+        bead(v,.035,col);
+      }
+      bead(point(xx,.36,a),active?.028:.012,'#3A3935',1);
+      if(active){
+        const progress=ch?(s.u-.90)/3.1:(s.u-.22)/.68;
+        const step=(progress*(ch?3:2))%1;
+        const rr=ch?.22+.51*step:.73-.51*step;
+        bead(point(xx,rr,a),.044,ch?'#DDC5A9':'#C6D4DD');
+      }
+    }
+  }
+  for(const item of items.sort((a,b)=>a.d-b.d)){
+    if(item.pts){
+      g.beginPath();item.pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();
+      g.fillStyle=g.strokeStyle=item.color;g.lineWidth=.55;g.fill();g.stroke();
+    }else{
+      const [x,y]=item.q,z=item.size;
+      g.beginPath();g.arc(x,y,z,0,TAU);g.fillStyle=item.color;g.fill();
+      if(!item.hole&&z>1.3){g.beginPath();g.arc(x-z*.23,y-z*.31,z*.26,0,TAU);g.fillStyle='#FFF9ED73';g.fill()}
+    }
+  }
+  function label(x,radius,a,txt,dy,align){
+    const p=project(point(x,radius,a));if(p[0]<4||p[0]>w-4)return;
+    const xx=clamp(p[0],16,w-16),yy=clamp(p[1]+dy,24,h-18);
+    g.strokeStyle='#D1C9BD';g.lineWidth=1.2;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(xx,yy);g.stroke();
+    g.font='600 13px "Microsoft JhengHei",system-ui';g.textAlign=align;g.fillStyle='#FBF8F1';g.fillText(txt,xx,yy+(dy<0?-5:15));
+  }
+  const tip=project(point(0,.34,.22));g.fillStyle='#D6D0C6';g.beginPath();g.moveTo(tip[0],tip[1]);g.lineTo(tip[0]-3,tip[1]-13);g.lineTo(tip[0]-2,tip[1]-31);g.lineTo(tip[0]+2,tip[1]-31);g.lineTo(tip[0]+2,tip[1]-13);g.closePath();g.fill();
+  label(0,.34,.22,'A 固定刺激電極',-34,'left');
+  label(1,.32,1.5,'B 遠端',28,'right');
+  if(zoom<1.6){label(.5,.33,.5,c.m?'蘭氏結':'裸露軸突膜',-42,'center');if(c.m)label(.64,.59,1.3,'髓鞘',35,'center')}
+  else {g.fillStyle='#F0EAE0';g.textAlign='right';g.font='14px "Microsoft JhengHei",system-ui';g.fillText(at(0).v>0?'膜內正／膜外負':'膜內負／膜外正',w-12,h-14)}
+}
+const $=id=>document.getElementById(id),write=(id,v)=>{const e=$(id);if(e.textContent===v)return;e.textContent=v;
+  if(id==='msg'||id==='locked'||/^ans[1-3]$/.test(id)){
+    const warn=/^ans[1-3]$/.test(id)?!v.startsWith('正確。'):/^(絕對不應期：|相對不應期：|請先選擇)/.test(v);
+    e.toggleAttribute('data-warning',Boolean(v)&&warn);
+  }};
+const conditions=()=>({s:+$('str').value/100,m:+$('mye').value,t:+$('temp').value});
+const fmt=(v,n=1)=>v.toFixed(n).replace('-','−');
+let run=fresh(),playing=false,train=false,tab=0,cursor=null,records=[],serial=0,predAt=null;
+let previous=0,carry=0,dirty=true,lastGlass=-1000,grab=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function notify(v){write('msg',v);dirty=true}
+function refs(c){
+  if(tab===1)return [['無髓鞘',factor(c.t)/4],['有髓鞘',factor(c.t)]];
+  return [['剛達閾值',20*factor(c.t)/spacing(1)],['目前刺激',c.s<1?0:20*factor(c.t)/spacing(c.s)]];
+}
+function chart(r,c){
+  const [g,w,h]=fit($('plot'));g.clearRect(0,0,w,h);g.font='12px "Microsoft JhengHei",system-ui';g.textAlign='left';
+  if(tab){
+    const data=refs(c),max=tab===1?1.25:4;
+    data.forEach(([name,v],i)=>{const y=54+i*66,sz=(w-104)*v/max;
+      g.fillStyle='#252420';g.fillText(name,4,y);g.fillStyle='#DED9CF';g.fillRect(4,y+10,w-82,9);
+      g.fillStyle=i===(tab===1?c.m:1)?'#756455':'#89837A';g.fillRect(4,y+10,sz,9);
+      g.fillStyle='#252420';g.fillText(fmt(v,2),w-58,y+19)});
+    g.fillStyle='#5C564C';g.fillText(tab===1?'相對傳導速度（倍）':'持續刺激頻率（次／20 ms）',4,h-18);
+    const b=cursor===null?null:data[cursor<.5?0:1];
+    write('read',b?b[0]+'　'+fmt(b[1],2):'條件預測；實驗紀錄另列從波形量得的數值。');return;
+  }
+  const L=42,R=w-13,T=18,B=h-35,span=40/factor(c.t),end=Math.max(span,r.t),start=end-span;
+  const xx=t=>L+(R-L)*(t-start)/span,yy=v=>T+(40-v)*(B-T)/130;
+  g.fillStyle='#5C564C';g.fillText('mV',4,13);
+  for(const v of [30,0,-55,-70,-90]){
+    g.strokeStyle=v===-55?'#857969':'#D8D2C7';g.setLineDash(v===-55?[4,4]:[]);
+    g.beginPath();g.moveTo(L,yy(v));g.lineTo(R,yy(v));g.stroke();g.fillText(''+v,6,yy(v)+4)}
+  g.setLineDash([]);for(let i=0;i<=4;i++){const t=start+span*i/4;g.textAlign='center';g.fillText(fmt(t,0),xx(t),B+17)}
+  g.textAlign='right';g.fillText('時間 / ms',R,h-1);
+  const rows=r.trace;let k=0;while(k+1<rows.length&&rows[k+1][0]<start)k++;
+  for(const col of [1,2]){
+    g.lineWidth=col===1?2.6:1.8;g.strokeStyle=col===1?'#546471':'#876547';g.setLineDash(col===1?[]:[5,3]);
+    g.beginPath();for(let i=k;i<rows.length;i++){const x=xx(Math.max(start,rows[i][0])),y=yy(rows[i][col]);if(i===k)g.moveTo(x,y);else g.lineTo(x,y)}g.stroke();
+  }
+  g.setLineDash([]);g.lineWidth=1;
+  if(cursor!==null){
+    const t=clamp(start+span*cursor,rows[0][0],r.t);
+    let lo=0,hi=rows.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(rows[mid][0]<t)lo=mid+1;else hi=mid}
+    const [tt,a,b]=rows[lo];g.strokeStyle='#5C564C';g.beginPath();g.moveTo(xx(tt),T);g.lineTo(xx(tt),B);g.moveTo(L,yy(a));g.lineTo(R,yy(a));g.stroke();
+    write('read',fmt(tt,2)+' ms　A '+fmt(a)+' mV　B '+fmt(b)+' mV');
+  }else write('read','實線 A 近端　虛線 B 遠端　橫虛線 −55 mV 為閾值');
+}
+function describe(r,c){
+  const a=sample(r,0,c.m),b=sample(r,1,c.m),age=r.k-r.last;
+  const reason={'去極化':'鈉通道開啟，Na⁺ 由膜外流入。','復極化':'鈉通道失活，K⁺ 經開啟的鉀通道外流。','超極化':'鉀通道延遲關閉，膜電位逐漸回到靜息值。','靜息':'膜內相對膜外帶負電，電壓閘控通道處於待命狀態。','局部電位':'近端電位短暫改變，擾動隨距離與時間衰減。','接近閾值':'局部膜電位上升至觸發點。'};
+  write('va',fmt(a.v));write('vb',fmt(b.v));write('speed',fmt(4*factor(c.t)/transit(c.m),2));
+  write('freq',rate(r)===null?(r.fires.length?'待第二發':'0'):fmt(rate(r),2));
+  write('time','實驗時間 '+fmt(r.t,2)+' ms · '+(playing?(train?'持續刺激中':'單次觀察中'):'已暫停'));
+  const phase=a.u>=0&&a.v< -70?'超極化':a.p;
+  write('mechanism','A '+phase+(a.v>0?'（超射，膜內電位高於膜外）':'')+'。'+reason[a.p]+' B 正處於'+(b.v< -70?'超極化':b.p)+'。'+(age<2.25?'A 處於絕對不應期。':age<4?'A 處於相對不應期，較強刺激才可能再發放。':''));
+  write('condition',(c.s<1?'刺激低於閾值，遠端不會由本次刺激產生動作電位。':c.s===1?'刺激剛達靜息閾值，可觸發完整動作電位。':'刺激超過靜息閾值。全或無使峰高保持相近；持續刺激愈強，放電間隔愈短。')+
+    (c.m?' 有髓時，局部電流在髓鞘下傳向下一蘭氏結，到結處再生動作電位。':' 無髓時，相鄰膜區依次去極化，形成連續傳導。')+
+    (c.t<37?' 較低溫令通道開閉及傳導較慢，回暖可恢復。':' 此溫度下模型保留完整結構。'));
+  write('so',Math.round(c.s*100)+'%');write('mo',c.m?'有髓鞘':'無髓鞘');write('to',c.t+'°C');
+  $('mye').setAttribute('aria-valuetext',c.m?'有髓鞘':'無髓鞘');
+}
+function freshTrial(){run=fresh();carry=0;playing=train=false;cursor=null;dirty=true}
+$('start').onclick=()=>{if(!train){train=true;run.beat=run.k;notify(fire(run,conditions().s))}playing=true;dirty=true};
+$('pulse').onclick=()=>{train=false;playing=true;notify(fire(run,conditions().s))};
+$('pause').onclick=()=>{playing=!playing;dirty=true};
+$('step').onclick=()=>{playing=false;const c=conditions();for(let i=0;i<5;i++)tick(run,.04,c,train);dirty=true};
+$('reset').onclick=()=>{freshTrial();$('str').value=100;$('mye').value=1;$('temp').value=37;notify('已重置，實驗紀錄及作答保留。')};
+$('mye').oninput=()=>{freshTrial();notify('已更換比較纖維，從靜息開始。')};
+for(const id of ['temp','str'])$(id).oninput=()=>{dirty=true;notify(id==='temp'?'溫度已更新，正在傳導的脈衝也會改變速度。':'強度將用於下一次刺激。')};
+document.querySelectorAll('input[type=range]').forEach(el=>el.onchange=()=>{if(reduced.matches)return;el.parentElement.classList.remove('snap');void el.offsetWidth;el.parentElement.classList.add('snap')});
+document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{tab=+el.dataset.tab;cursor=null;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));dirty=true});
+$('near').onclick=()=>{targetZoom=targetZoom===1?2.55:1;$('near').setAttribute('aria-pressed',String(targetZoom>1));write('near',targetZoom>1?'返回全段軸突':'近看 A 處通道');dirty=true};
+$('axon').onpointerdown=e=>{grab=[e.clientX,e.clientY,yaw,roll];e.currentTarget.setPointerCapture(e.pointerId)};
+$('axon').onpointermove=e=>{if(grab){yaw=clamp(grab[2]+(e.clientX-grab[0])*.005,-.54,.65);roll=clamp(grab[3]+(e.clientY-grab[1])*.005,-.4,.45);dirty=true}};
+$('axon').onpointerup=$('axon').onpointercancel=()=>grab=null;
+$('axon').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();yaw=clamp(yaw+(e.key==='ArrowLeft'?-.07:.07),-.54,.65);dirty=true}};
+$('plot').onpointermove=e=>{const b=e.currentTarget.getBoundingClientRect();cursor=tab?clamp((e.clientY-b.top-22)/132,0,1):clamp((e.clientX-b.left-42)/(b.width-55),0,1);dirty=true};
+$('plot').onpointerleave=()=>{cursor=null;dirty=true};
+$('plot').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();cursor=clamp((cursor??0)+(e.key==='ArrowLeft'?-.02:.02),0,1);dirty=true}};
+const ask=(id,label,options)=>'<label>'+label+'<select id="'+id+'"><option value="">請選擇</option>'+options.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select></label>';
+function quiz(i,title,prompt,fields){
+  return '<article class="glass"><h3>'+i+'　'+title+'</h3><p>'+prompt+'</p><div>'+fields+'</div><button id="grade'+i+'">批改第'+i+'題</button><p id="ans'+i+'" class="result" role="status"></p></article>';
+}
+$('questions').innerHTML=
+ quiz(1,'加強刺激會改變甚麼？','在 37°C 和同一髓鞘設定，分別量度 100% 及更強刺激。比較 A 的單次升幅及持續發放頻率。',ask('height','單次升幅',['明顯增加','大致相同','明顯減少'])+ask('rhythm','發放頻率',['提高','不變','降低'])+'<label>較強組的 A 升幅（mV）<input type="number" id="evidence" step="0.1"></label>')+
+ quiz(2,'脈衝在哪裏再生？','保持溫度及閾上刺激相同，各量度一組有髓和無髓纖維。',ask('faster','較快纖維',['無髓鞘','有髓鞘'])+ask('where','有髓纖維的再生位置',['髓鞘中央','整層髓鞘','蘭氏結'])+ask('why','速度差異的原因',['每一處膜都重新放電','結間電流被動擴散，只需在結處再生','髓鞘主動泵出鈉離子']))+
+ quiz(3,'冷卻後，脈衝還能傳到嗎？','先鎖定預測，再以同一髓鞘和足夠刺激，量度 ≤25°C 及 37°C。另量度一次非零閾下刺激，查看遠端。',ask('prediction','預測較慢的一組',['低溫組','37°C 組','兩組一樣'])+'<button id="lock">鎖定預測</button><span id="locked" role="status"></span><br>'+ask('slower','實測較慢的一組',['37°C 組','低溫組'])+ask('damage','低溫在本模型的作用',['結構已永久破壞','通道動力學可逆地變慢'])+ask('distal','閾下試次的遠端 B',['出現完整峰','維持靜息電位']));
+$('lock').onclick=()=>{if($('prediction').value===''){write('locked','請先選擇預測。');return}predAt=serial;$('prediction').disabled=true;$('lock').disabled=true;write('locked','已鎖定，現在量度三組。')};
+function grade(q,rows,answers,value,after,pred){
+  const near=(a,b)=>Math.abs(a-b)<.0001;
+  if(q===1){
+    const b=rows.find(x=>x.t===37&&x.s>1&&rows.some(a=>a.t===37&&a.s===1&&a.m===x.m));
+    if(!b)return '還欠對照：請在 37°C、同一髓鞘下量度 100% 及更強刺激。';
+    if(answers.includes('')||value==='')return '請選擇兩項判斷，並填寫較強組的 A 升幅。';
+    const a=rows.find(a=>a.t===37&&a.s===1&&a.m===b.m);
+    return (answers.join()==='1,0'&&Math.abs(+value-b.amp)<=2?'正確。':'再試：升幅取峰值減靜息值，留意兩組放電間隔。')+' A 升幅為 '+fmt(a.amp)+'、'+fmt(b.amp)+' mV；頻率為 '+fmt(a.f,2)+'、'+fmt(b.f,2)+' 次／20 ms。達閾值後的刺激強度主要由頻率編碼。';
+  }
+  if(q===2){
+    const b=rows.find(x=>x.m===1&&x.s>=1&&rows.some(a=>!a.m&&near(a.s,x.s)&&a.t===x.t));
+    if(!b)return '請先量度相同足夠刺激及溫度的兩種纖維。';
+    if(answers.includes(''))return '請完成速度、位置和原因三項判斷。';
+    const a=rows.find(a=>!a.m&&near(a.s,b.s)&&a.t===b.t);
+    return (answers.join()==='1,2,1'?'正確。':'再試：找出較快的一組，再看波峰在哪些裸露膜區出現。')+' 有髓 '+fmt(b.v,2)+' 倍，無髓 '+fmt(a.v,2)+' 倍。髓鞘減少漏電；局部電流傳向下一結，動作電位在結處再生。';
+  }
+  if(after===null)return '請先鎖定預測。';
+  rows=rows.filter(x=>x.id>after);
+  const b=rows.find(x=>x.t===37&&x.s>=1&&rows.some(a=>a.t<=25&&a.m===x.m&&near(a.s,x.s)));
+  const sub=rows.find(x=>x.s>0&&x.s<1);
+  if(!b||!sub)return '預測鎖定後，需要低溫、37°C 的配對試次，以及一組非零閾下試次。';
+  if(answers.includes(''))return '請選擇實測結果、低溫作用和閾下試次的遠端結果。';
+  const a=rows.find(a=>a.t<=25&&a.m===b.m&&near(a.s,b.s));
+  return (answers.join()==='1,1,1'?'正確。':'請再比較速度、回暖結果與 B 的最高電位。')+
+    (pred==='0'?'預測與結果一致。':'結果修正了原先的預測。')+' 低溫 '+fmt(a.v,2)+' 倍，37°C '+fmt(b.v,2)+' 倍；結構完整。閾下刺激令 A 上升 '+fmt(sub.amp)+' mV，B 最高仍為 '+fmt(sub.b)+' mV。';
+}
+for(const [i,ids] of [[1,['height','rhythm']],[2,['faster','where','why']],[3,['slower','damage','distal']]])
+  $('grade'+i).onclick=()=>write('ans'+i,grade(i,records,ids.map(id=>$(id).value),$('evidence').value,predAt,$('prediction').value));
+$('capture').onclick=()=>{
+  const d=measure(conditions());run=d.r;delete d.r;d.id=++serial;records.push(d);if(records.length>24)records.shift();
+  train=playing=false;carry=0;cursor=null;tab=0;document.querySelector('[data-tab="0"]').click();
+  $('log').innerHTML=records.slice().reverse().map(x=>'<tr>'+[x.id,Math.round(x.s*100)+'%',x.m?'有':'無',x.t+'°C',fmt(x.amp)+' mV',fmt(x.b)+' mV',x.v?fmt(x.v,2)+' 倍':'無脈衝',fmt(x.f,2)+' 次／20 ms'].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+  notify('已記錄第 '+d.id+' 組。示波器保留本次量度波形。');
+};
+$('save').onclick=async()=>{
+  if(typeof window.showSaveFilePicker==='function'){
+    try{
+      const file=await window.showSaveFilePicker({suggestedName:'index.html',types:[{description:'單頁網頁',accept:{'text/html':['.html']}}]});
+      const writer=await file.createWritable();await writer.write(offlineBlob());await writer.close();
+      write('saveNote','已將完整單頁儲存在你選擇的位置。');return;
+    }catch(err){if(err.name==='AbortError')return}
+  }
+  const link=$('copyFile');if(!link.href)link.href=URL.createObjectURL(offlineBlob());link.hidden=false;
+  write('saveNote','請在下方連結按右鍵或長按，選「另存連結」，並指定 D:\\Codex\\index.html。');
+};
+const mirrors=Array.from(document.querySelectorAll('.glass'),el=>{
+  const cv=document.createElement('canvas');cv.className='reflection';cv.width=72;cv.height=30;cv.setAttribute('aria-hidden','true');el.prepend(cv);return cv;
+});
+function reflect(){
+  const src=$('axon');
+  for(const cv of mirrors){
+    const rect=cv.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)continue;
+    const g=cv.getContext('2d');
+    for(let i=0;i<12;i++){
+      const u=(i+.5)/12,bend=u+.035*Math.sin(u*TAU);
+      g.drawImage(src,clamp(bend-.04,0,.91)*src.width,0,src.width*.08,src.height,i*6,0,6,30);
+    }
+  }
+}
+let activeGlass=null,mag=null;
+addEventListener('wheel',e=>{if(reduced.matches||Math.abs(e.deltaY)<3)return;const bottom=document.documentElement.scrollHeight-innerHeight;if((scrollY<=0&&e.deltaY<0)||(scrollY>=bottom-1&&e.deltaY>0)){const main=document.querySelector('main');if(main.getAnimations().length===0)main.animate([{transform:'translateY('+(-Math.sign(e.deltaY)*2)+'px)'},{transform:'none'}],{duration:220,easing:'ease-out'})}},{passive:true});
+function clearLight(){if(activeGlass){activeGlass.style.removeProperty('--py');activeGlass=null}if(mag){mag.style.removeProperty('--mx');mag.style.removeProperty('--my');mag=null}light=aim=0;dirty=true}
+document.addEventListener('pointermove',e=>{
+  if(reduced.matches)return;
+  const el=e.target.closest('.glass'),btn=e.target.closest('button');
+  if(el!==activeGlass||btn!==mag)clearLight();activeGlass=el;mag=btn;
+  if(el){const r=el.getBoundingClientRect();el.style.setProperty('--px',(e.clientX-r.left)+'px');el.style.setProperty('--py',(e.clientY-r.top)+'px')}
+  if(btn){const r=btn.getBoundingClientRect();btn.style.setProperty('--mx',clamp((e.clientX-r.left-r.width/2)*.07,-2,2)+'px');btn.style.setProperty('--my',clamp((e.clientY-r.top-r.height/2)*.07,-2,2)+'px')}
+  aim=light=2*e.clientX/innerWidth-1;dirty=true;
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',clearLight);document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')clearLight()});
+reduced.addEventListener('change',()=>{clearLight();if(reduced.matches)for(const cv of mirrors)cv.style.transform='none'});
+let scrolling=false;addEventListener('scroll',()=>{if(scrolling||reduced.matches)return;scrolling=true;requestAnimationFrame(()=>{for(const cv of mirrors)cv.style.transform='translateY('+Math.sin(scrollY/480)*2+'px)';scrolling=false})},{passive:true});
+addEventListener('resize',()=>dirty=true);document.addEventListener('visibilitychange',()=>{previous=0;carry=0});
+function frame(now){
+  const elapsed=previous?Math.min((now-previous)/1000,.12):0;previous=now;
+  const c=conditions();
+  if(playing&&!document.hidden){
+    carry+=elapsed*3;while(carry>=.04){tick(run,.04,c,train);carry-=.04}dirty=true;
+  }
+  if(Math.abs(zoom-targetZoom)>.002){zoom=reduced.matches?targetZoom:zoom+(targetZoom-zoom)*(1-Math.exp(-elapsed*18));dirty=true}
+  if(dirty){scene(run,c);chart(run,c);describe(run,c);write('pause',playing?'暫停':'繼續計時');
+    if(now-lastGlass>80||!playing){reflect();lastGlass=now}dirty=false}
+  requestAnimationFrame(frame);
+}
+notify('準備就緒。兩處記錄點均從靜息電位開始。');requestAnimationFrame(frame);
+</script></body></html>
